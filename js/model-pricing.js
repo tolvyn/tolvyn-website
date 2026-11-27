@@ -111,12 +111,23 @@
     rows.forEach(function (r) {
       const model = cell(0, 'mp-model', String(r.model_id));
       if (r.display_name && r.display_name !== r.model_id) model.append(el('small', '', r.display_name));
+      // L1: a firm retirement still to come, and the provider's replacement.
+      if (r.retires_at) {
+        model.append(el('small', 'mp-retires', 'Retires ' + String(r.retires_at).slice(0, 10) +
+          (r.replacement ? " · provider's replacement: " + r.replacement : '')));
+      }
+      // L1 (D12): a rate stored at a shared or the highest known rate is an upper bound, never the exact price.
+      const price = function (v, field) {
+        const span = el('span', '', fmtPrice(v));
+        if (r.upper.indexOf(field) !== -1) span.append(el('small', 'mp-upper', ' upper bound'));
+        return span;
+      };
       const tr = el('tr');
       tr.append(model,
         cell(1, '', providerBadge(r.provider)),
-        cell(2, 'num mono', fmtPrice(r.input)),
-        cell(3, 'num mono', fmtPrice(r.output)),
-        cell(4, 'num mono', fmtPrice(r.cached)),
+        cell(2, 'num mono', price(r.input, 'input')),
+        cell(3, 'num mono', price(r.output, 'output')),
+        cell(4, 'num mono', price(r.cached, 'cached')),
         cell(5, 'mono', r.effective ? String(r.effective) : '—'));
       body.append(tr);
     });
@@ -171,7 +182,10 @@
         input:        p.input_per_mtok  != null ? Number(p.input_per_mtok)  : null,
         output:       p.output_per_mtok != null ? Number(p.output_per_mtok) : null,
         cached:       p.cached_per_mtok != null ? Number(p.cached_per_mtok) : null,
-        effective:    m.pricing_updated_at || null
+        effective:    m.pricing_updated_at || null,
+        retires_at:   m.retires_at || null,
+        replacement:  m.replacement_model_id || null,
+        upper:        Array.isArray(m.rate_upper_bounds) ? m.rate_upper_bounds : []
       };
     });
 
