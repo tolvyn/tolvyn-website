@@ -69,64 +69,114 @@
 </nav>
 
 <main id="main">
-<!-- ── HERO ────────────────────────────────────────────────────────── -->
-<section class="hero" aria-labelledby="hero-headline">
-  <div class="container hero__grid">
-    <div>
-      <h1 id="hero-headline">Stop AI spend before it's charged.<br> Prove every call&nbsp;after.</h1>
-      <p class="hero__sub">
-        TOLVYN sits in front of OpenAI, Anthropic, Google and DeepSeek as one control plane for every AI call.
-        It caps every team, service, agent and key before the provider is called, attributes every rupee or dollar
-        to who spent it, and keeps a signed record you can verify. Runs in India; encrypted backups in Cloudflare R2, Asia-Pacific. Nothing to run. Prompts never stored.
-      </p>
-      <div class="actions">
-        <a href="https://app.tolvyn.io/signup" class="btn" target="_blank" rel="noopener noreferrer">Start free — 10,000 requests</a>
-        <a href="https://docs.tolvyn.io" class="arrow" target="_blank" rel="noopener noreferrer">Read the docs&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      </div>
-      <p class="hero__trust">Open-source pricing database · MIT and Apache-2.0 SDKs</p>
-    </div>
-    <figure class="frame">
-      <picture><source type="image/webp" srcset="/assets/screens/overview.webp"><img src="/assets/screens/overview.png" width="1440" height="900" alt="TOLVYN dashboard Overview with sample data: $127.10 spent over 30 days across 13,914 requests, a daily spend chart, top models, and spend per team with a kill switch on each team." fetchpriority="high" decoding="async"></picture>
-    </figure>
-  </div>
-</section>
 
-<!-- ── NUMBERS ─────────────────────────────────────────────────────── -->
-<section aria-label="TOLVYN in numbers">
-  <div class="container">
-    <ul class="facts">
+    <!-- ── HERO ────────────────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="container hero__grid">
+        <div>
+          <h1 id="hero-headline">Stop AI spend before it's charged.<br> Prove every call&nbsp;after.</h1>
+          <p class="hero__sub">
+            TOLVYN sits in front of OpenAI, Anthropic, Google and DeepSeek. It caps every team, service, agent and key
+            before the provider is called, attributes every rupee or dollar to who spent it, and keeps a signed record you can verify.
+          </p>
+          <div class="actions">
+            <a href="https://app.tolvyn.io/signup" class="btn" target="_blank" rel="noopener noreferrer">Start free</a>
+            <span class="actions__note">10,000 requests. No credit card.</span>
+          </div>
+          <p class="hero__trust">Runs in India; encrypted backups in Cloudflare R2, Asia-Pacific. Nothing to run. Prompts never stored.</p>
+        </div>
+        <figure class="sheet" aria-labelledby="sheet-title">
+          <figcaption>
+            <span id="sheet-title" class="sheet__title">Ledger</span>
+            <span class="sheet__note">Sample rows, not customer data.</span>
+          </figcaption>
+          <table class="tbl tbl--ledger">
+            <thead>
+              <tr><th scope="col">Time</th><th scope="col" class="c-svc">Service</th><th scope="col">Model</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">14:23:01</th><td class="c-svc">eng/chatbot-api</td><td>gpt-4o</td><td class="num">1,247</td><td class="num">$0.0089</td></tr>
+              <tr><th scope="row">14:23:02</th><td class="c-svc">eng/search-svc</td><td>claude-opus-4-6</td><td class="num">2,104</td><td class="num">$0.0252</td></tr>
+              <tr><th scope="row">14:23:03</th><td class="c-svc">support/bot</td><td>gpt-4o-mini</td><td class="num">456</td><td class="num">$0.0003</td></tr>
+              <tr class="refused"><th scope="row">14:23:04</th><td class="c-svc">support/bot</td><td>gpt-4o</td><td class="num" colspan="2">refused<span class="c-svc">: budget reached</span></td></tr>
+              <tr><th scope="row">14:23:05</th><td class="c-svc">mktg/content</td><td>gpt-4o</td><td class="num">3,847</td><td class="num">$0.0312</td></tr>
+              <tr><th scope="row">14:23:07</th><td class="c-svc">eng/chatbot-api</td><td>gpt-4o</td><td class="num">892</td><td class="num">$0.0071</td></tr>
+              <tr><th scope="row">14:23:09</th><td class="c-svc">data/pipeline</td><td>claude-haiku-4-5</td><td class="num">12,450</td><td class="num">$0.0094</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Total</th><td class="c-svc"></td><td>6 calls</td><td class="num">20,996</td><td class="num">$0.0821</td></tr>
+            </tfoot>
+          </table>
+          <p class="sheet__line sheet__line--stop"><b>14:23:04</b> The Support team&rsquo;s hard budget is at $150 of $150. The call is refused before the provider is called.</p>
+          <p class="sheet__line sheet__line--ok"><b>Verify</b> 6 ledger records checked, chain intact.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── NUMBERS ─────────────────────────────────────────────────────── -->
+    <section aria-label="TOLVYN in numbers">
+      <div class="container">
+        <ul class="facts">
       <li><b>4</b> providers through one proxy: OpenAI, Anthropic, Google and DeepSeek</li>
       <li><b>about 5 ms</b> added at the median, in our own benchmark</li>
       <li><b>17</b> <a href="/pages/security#acknowledgments">security researchers credited</a></li>
       <li><b>10,000</b> <a href="/pages/pricing">requests free, no credit card</a></li>
     </ul>
-  </div>
-</section>
+      </div>
+    </section>
 
-<!-- ── THE PROBLEM ─────────────────────────────────────────────────── -->
-<section class="section" aria-labelledby="problem-heading">
-  <div class="container">
-    <div class="section__head">
-      <p class="label">The problem</p>
-      <h2 id="problem-heading">Your AI bill doubled last month. You don't know why.</h2>
-    </div>
-    <ul class="entries">
+    <!-- ── THE PROBLEM ─────────────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="problem-heading">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="problem-heading">Your AI bill doubled last month. You don't know why.</h2>
+        </div>
+        <ul class="entries">
       <li class="entry entry--plain"><h3>Cost attribution is broken</h3><p>The bill arrives as one number. Which team? Which feature? Which customer? Nobody can answer the CFO's question.</p></li>
       <li class="entry entry--plain"><h3>AI agents have no governance</h3><p>Your AI SDR, support bot, and coding agent each generate thousands of requests daily. None of them appear on one ledger.</p></li>
       <li class="entry entry--plain"><h3>There's no proof of what happened</h3><p>When auditors ask for AI usage records, you have provider invoices and Slack screenshots. That's not a financial record.</p></li>
     </ul>
-  </div>
-</section>
+      </div>
+    </section>
 
-<!-- ── HOW IT WORKS ────────────────────────────────────────────────── -->
-<section class="section" aria-labelledby="how-heading">
-  <div class="container">
-    <div class="section__head">
-      <p class="label">How it works</p>
-      <h2 id="how-heading">A proxy that turns every call it meters into a financial record</h2>
-      <p>Register your provider key with TOLVYN once, point your SDK's base URL at the proxy, and swap your provider key for a TOLVYN key. No SDK refactor.</p>
-    </div>
-    <div class="diagram">
+    <!-- ── CONTROL AND EVIDENCE ────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="diff-heading">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="diff-heading">Control, and the evidence for it</h2>
+        </div>
+        <div class="pairs">
+          <div class="pair">
+            <div class="pair__text"><h3>Hard budgets</h3><p>A hard budget at its limit: the next call is refused before the provider is called.</p><p>Set them on the organization, a team, a service, an agent or an API key.</p></div>
+            <figure class="frame"><picture><source type="image/webp" srcset="/assets/screens/budgets.webp"><img src="/assets/screens/budgets.png" width="940" height="355" alt="Budgets page with sample data: the Support team's hard budget at $150 of $150 (100%), and Engineering's soft budget at $328 of $400 (82%)." loading="lazy" decoding="async"></picture></figure>
+          </div>
+          <div class="pair">
+            <div class="pair__text"><h3>Agent governance</h3><p>Per-agent budgets. Cost anomaly alerts — one call over 10× the recent average. Kill switch. Every AI agent on one ledger.</p></div>
+            <figure class="frame"><picture><source type="image/webp" srcset="/assets/screens/agents.webp"><img src="/assets/screens/agents.png" width="1240" height="331" alt="Agents page with sample data: requests, share and cost for four agents over 30 days, a Kill button on each row, and Lift on the agent whose kill switch is on." loading="lazy" decoding="async"></picture></figure>
+          </div>
+          <div class="pair">
+            <div class="pair__text"><h3>Tamper-evident ledger</h3><p>Every AI request TOLVYN meters is hash-chained and HMAC-signed. Cryptographic proof, not logs. Your CFO or auditor can re-verify the hash chain themselves with the script shipped in every evidence package &mdash; the HMAC is keyed on a secret TOLVYN holds, so it detects tampering by anyone without that key.</p></div>
+            <figure class="frame"><picture><source type="image/webp" srcset="/assets/screens/ledger-verify.webp"><img src="/assets/screens/ledger-verify.png" width="760" height="407" alt="Ledger Verify with sample data: 13,914 ledger records checked, chain intact." loading="lazy" decoding="async"></picture></figure>
+          </div>
+        </div>
+        <ul class="entries entries--more">
+          <li class="entry entry--plain"><h3>Per-end-customer attribution</h3><p>Track AI cost per <em>your</em> customer. Know your AI COGS per customer. The unit economics SaaS founders are missing.</p></li>
+          <li class="entry entry--plain"><h3>Invoice reconciliation</h3><p>Upload your OpenAI / Anthropic / Google usage export. TOLVYN shows the gap: spend on your provider bill that did not go through TOLVYN.</p></li>
+          <li class="entry entry--plain"><h3>Savings analyzer</h3><p>Nightly analysis identifies migration opportunities. Switch to a cheaper model where your actual usage patterns fit.</p></li>
+          <li class="entry entry--plain"><h3>Pricing change alerts</h3><p>When OpenAI changes prices, customers using affected models get an alert projecting the monthly impact from their last 30 days of usage.</p></li>
+        </ul>
+        <p class="more"><a href="/pages/product">Everything TOLVYN does</a></p>
+      </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ────────────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="how-heading">A proxy that turns every call it meters into a financial record</h2>
+          <p>Register your provider key with TOLVYN once, point your SDK's base URL at the proxy, and swap your provider key for a TOLVYN key. No SDK refactor.</p>
+        </div>
+        <div class="diagram">
       <div class="diagram__wide">
       <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TOLVYN architecture: your app routes through the TOLVYN proxy, which forwards to OpenAI, Anthropic, Google, and DeepSeek while writing to four outputs: tamper-evident ledger, attribution, budget enforcement, and reconciliation.">
         <defs><marker id="hwa" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1F5C45"/></marker><marker id="hwb" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5A55"/></marker></defs>
@@ -214,71 +264,9 @@
         <text x="258" y="545" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#5C5A55">vs provider usage export</text>
       </svg>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── WHAT MAKES TOLVYN DIFFERENT ─────────────────────────────────── -->
-<section class="section" aria-labelledby="diff-heading">
-  <div class="container">
-    <div class="section__head">
-      <p class="label">What makes TOLVYN different</p>
-      <h2 id="diff-heading">Control, and the evidence for it</h2>
-    </div>
-    <div class="shots">
-      <figure class="frame">
-        <picture><source type="image/webp" srcset="/assets/screens/agents.webp"><img src="/assets/screens/agents.png" width="1240" height="331" alt="Agents page with sample data: requests, share and cost for four agents over 30 days, a Kill button on each row, and Lift on the agent whose kill switch is on." loading="lazy" decoding="async"></picture>
-        <figcaption>Every agent&rsquo;s cost over the last 30 days, with a kill switch on each row.</figcaption>
-      </figure>
-      <figure class="frame">
-        <picture><source type="image/webp" srcset="/assets/screens/budgets.webp"><img src="/assets/screens/budgets.png" width="940" height="355" alt="Budgets page with sample data: the Support team's hard budget at $150 of $150 (100%), and Engineering's soft budget at $328 of $400 (82%)." loading="lazy" decoding="async"></picture>
-        <figcaption>A hard budget at its limit: the next call is refused before the provider is called.</figcaption>
-      </figure>
-      <figure class="frame">
-        <picture><source type="image/webp" srcset="/assets/screens/ledger-verify.webp"><img src="/assets/screens/ledger-verify.png" width="760" height="407" alt="Ledger Verify with sample data: 13,914 ledger records checked, chain intact." loading="lazy" decoding="async"></picture>
-        <figcaption>The ledger&rsquo;s chain, checked for the month.</figcaption>
-      </figure>
-    </div>
-    <ol class="entries">
-      <li class="entry"><span class="entry__no">01</span><h3>Tamper-Evident Ledger</h3><p>Every AI request TOLVYN meters is hash-chained and HMAC-signed. Cryptographic proof, not logs. Your CFO or auditor can re-verify the hash chain themselves with the script shipped in every evidence package &mdash; the HMAC is keyed on a secret TOLVYN holds, so it detects tampering by anyone without that key.</p></li>
-      <li class="entry"><span class="entry__no">02</span><h3>Per-End-Customer Attribution</h3><p>Track AI cost per <em>your</em> customer. Know your AI COGS per customer. The unit economics SaaS founders are missing.</p></li>
-      <li class="entry"><span class="entry__no">03</span><h3>Invoice Reconciliation</h3><p>Upload your OpenAI / Anthropic / Google usage export. TOLVYN shows the gap: spend on your provider bill that did not go through TOLVYN.</p></li>
-      <li class="entry"><span class="entry__no">04</span><h3>Agent Governance</h3><p>Per-agent budgets. Cost anomaly alerts — one call over 10× the recent average. Kill switch. Every AI agent on one ledger.</p></li>
-      <li class="entry"><span class="entry__no">05</span><h3>Savings Analyzer</h3><p>Nightly analysis identifies migration opportunities. Switch to a cheaper model where your actual usage patterns fit.</p></li>
-      <li class="entry"><span class="entry__no">06</span><h3>Pricing Change Alerts</h3><p>When OpenAI changes prices, customers using affected models get an alert projecting the monthly impact from their last 30 days of usage.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ── LIMITS ──────────────────────────────────────────────────────── -->
-<section class="section" aria-labelledby="limits-heading">
-  <div class="container">
-    <div class="section__head">
-      <p class="label">Honest limits</p>
-      <h2 id="limits-heading">What TOLVYN doesn&rsquo;t do yet</h2>
-    </div>
-    <ul class="limits entries">
-      <li><strong>Budgets per end customer.</strong> End customers are attributed and reported, but a budget can only be set on the organization, a team, a service, an agent or an API key.</li>
-      <li><strong>Limits per agent run or task.</strong> Budgets and quotas are per period; there is no per-run limit yet.</li>
-      <li><strong>Amazon Bedrock, Azure OpenAI and Vertex AI.</strong> The providers TOLVYN proxies natively are OpenAI, Anthropic, Google's Gemini API and DeepSeek.</li>
-      <li><strong>Single sign-on.</strong> There is no SAML or OIDC sign-in yet; you sign in with email and password.</li>
-      <li><strong>A SOC 2 report.</strong> There is none yet. What an auditor gets today is the evidence package and the ledger it verifies.</li>
-      <li><strong>Gemini's Files API upload and Gemini's OpenAI-compatible endpoint.</strong> Both are answered with a named 501. Upload files to Google directly and pass the file reference through TOLVYN.</li>
-      <li><strong>A fallback in proxy mode.</strong> If TOLVYN is unreachable, a base-URL integration fails. Fail-open lives in the SDKs and needs your own provider key.</li>
-      <li><strong>More than one region.</strong> TOLVYN's server and database are in India (Mumbai) only; its encrypted backups are in Cloudflare R2, Asia-Pacific region, and may be held outside India.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ── INTEGRATION ─────────────────────────────────────────────────── -->
-<section class="section" aria-labelledby="integration-heading">
-  <div class="container">
-    <div class="section__head">
-      <p class="label">A base-URL change, or one import</p>
-      <h2 id="integration-heading">Change how you connect. Everything else identical.</h2>
-    </div>
-
-    <div class="code-tabs">
+      </div>
+        <div class="connect">
+          <div class="code-tabs">
       <div class="code-tabs__bar" role="tablist">
         <button class="code-tabs__tab active" data-tab="python" role="tab">Python</button>
         <button class="code-tabs__tab" data-tab="node" role="tab">Node.js</button>
@@ -319,76 +307,72 @@ curl https://proxy.tolvyn.io/v1/proxy/openai/v1/chat/completions \
   -H "X-Tolvyn-Team: engineering" \
   -H "X-Tolvyn-Service: chatbot-api"</code></pre></div>
     </div>
+          <div class="connect__notes">
+            <h3 id="integration-heading">Change how you connect. Everything else identical.</h3>
+            <p class="install">pip install tolvyn<br>npm install tolvyn<br>go get github.com/tolvyn/tolvyn-go</p>
+            <p>Works with OpenAI, Anthropic, Google, and DeepSeek. With your own provider key, SDK mode sends a call straight to the provider only when the call never reached TOLVYN, and only on its first attempt. The Python SDK does not do this for Google.</p>
+            <p class="connect__note">Open-source pricing database. MIT and Apache-2.0 SDKs. <a href="https://docs.tolvyn.io" target="_blank" rel="noopener noreferrer">Read the docs</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <figure class="ledger" aria-labelledby="ledger-title">
-      <figcaption>
-        <h3 id="ledger-title">Sample ledger</h3>
-        <span class="ledger__note">Sample rows, not customer data.</span>
-      </figcaption>
-      <table class="tbl tbl--ledger">
-        <thead>
-          <tr><th scope="col">Time</th><th scope="col" class="c-svc">Service</th><th scope="col">Model</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Cost</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">14:23:01</th><td class="c-svc">eng/chatbot-api</td><td>gpt-4o</td><td class="num">1,247</td><td class="num">$0.0089</td></tr>
-          <tr><th scope="row">14:23:02</th><td class="c-svc">eng/search-svc</td><td>claude-opus-4-6</td><td class="num">2,104</td><td class="num">$0.0252</td></tr>
-          <tr><th scope="row">14:23:03</th><td class="c-svc">support/bot</td><td>gpt-4o-mini</td><td class="num">456</td><td class="num">$0.0003</td></tr>
-          <tr><th scope="row">14:23:05</th><td class="c-svc">mktg/content</td><td>gpt-4o</td><td class="num">3,847</td><td class="num">$0.0312</td></tr>
-          <tr><th scope="row">14:23:07</th><td class="c-svc">eng/chatbot-api</td><td>gpt-4o</td><td class="num">892</td><td class="num">$0.0071</td></tr>
-          <tr><th scope="row">14:23:09</th><td class="c-svc">data/pipeline</td><td>claude-haiku-4-5</td><td class="num">12,450</td><td class="num">$0.0094</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row">Total</th><td class="c-svc"></td><td>6 calls</td><td class="num">20,996</td><td class="num">$0.0821</td></tr>
-        </tfoot>
-      </table>
-    </figure>
+    <!-- ── LIMITS ──────────────────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="limits-heading">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="limits-heading">What TOLVYN doesn&rsquo;t do yet</h2>
+        </div>
+        <ul class="limits limits--cols">
+      <li><strong>Budgets per end customer.</strong> End customers are attributed and reported, but a budget can only be set on the organization, a team, a service, an agent or an API key.</li>
+      <li><strong>Limits per agent run or task.</strong> Budgets and quotas are per period; there is no per-run limit yet.</li>
+      <li><strong>Amazon Bedrock, Azure OpenAI and Vertex AI.</strong> The providers TOLVYN proxies natively are OpenAI, Anthropic, Google's Gemini API and DeepSeek.</li>
+      <li><strong>Single sign-on.</strong> There is no SAML or OIDC sign-in yet; you sign in with email and password.</li>
+      <li><strong>A SOC 2 report.</strong> There is none yet. What an auditor gets today is the evidence package and the ledger it verifies.</li>
+      <li><strong>Gemini's Files API upload and Gemini's OpenAI-compatible endpoint.</strong> Both are answered with a named 501. Upload files to Google directly and pass the file reference through TOLVYN.</li>
+      <li><strong>A fallback in proxy mode.</strong> If TOLVYN is unreachable, a base-URL integration fails. Fail-open lives in the SDKs and needs your own provider key.</li>
+      <li><strong>More than one region.</strong> TOLVYN's server and database are in India (Mumbai) only; its encrypted backups are in Cloudflare R2, Asia-Pacific region, and may be held outside India.</li>
+    </ul>
+      </div>
+    </section>
 
-    <p class="install">pip install tolvyn &nbsp;·&nbsp; npm install tolvyn &nbsp;·&nbsp; go get github.com/tolvyn/tolvyn-go</p>
-    <p>Works with OpenAI, Anthropic, Google, and DeepSeek. With your own provider key, SDK mode sends a call straight to the provider only when the call never reached TOLVYN, and only on its first attempt. The Python SDK does not do this for Google.</p>
-  </div>
-</section>
-
-<!-- ── MIGRATION, COST INDEX, WORK WITH US ─────────────────────────── -->
-<section class="section section--tight" aria-label="More">
-  <div class="container"><div class="blocks">
+    <!-- ── MIGRATION, COST INDEX, WORK WITH US ─────────────────────────── -->
+    <section class="section section--tight" aria-label="More">
+      <div class="container"><div class="blocks">
     <div class="block">
       <h3 id="migration-heading">Already using another tool? Migration takes minutes.</h3>
       <ul>
-        <li><a href="https://docs.tolvyn.io/migrate-to-tolvyn/from-helicone" class="arrow" target="_blank" rel="noopener noreferrer">From Helicone&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
-        <li><a href="https://docs.tolvyn.io/migrate-to-tolvyn/from-portkey" class="arrow" target="_blank" rel="noopener noreferrer">From Portkey&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
-        <li><a href="https://docs.tolvyn.io/migrate-to-tolvyn/from-openai-direct" class="arrow" target="_blank" rel="noopener noreferrer">From OpenAI Direct&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="https://docs.tolvyn.io/migrate-to-tolvyn/from-helicone" target="_blank" rel="noopener noreferrer">From Helicone</a></li>
+        <li><a href="https://docs.tolvyn.io/migrate-to-tolvyn/from-portkey" target="_blank" rel="noopener noreferrer">From Portkey</a></li>
+        <li><a href="https://docs.tolvyn.io/migrate-to-tolvyn/from-openai-direct" target="_blank" rel="noopener noreferrer">From OpenAI Direct</a></li>
       </ul>
       <p class="muted">Header-compatible. We read your existing <code>helicone-property-*</code> headers automatically.</p>
     </div>
     <div class="block">
-      <p class="label">Privacy floor: three organisations minimum</p>
       <h3 id="cost-index-heading">TOLVYN AI Cost Index</h3>
       <p>Anonymized cost benchmarks aggregated from real production AI traffic. A figure is published only when at least three organisations contribute to it, so the index shows what clears that floor &mdash; and nothing else.</p>
-      <p><a href="/pages/cost-index" class="arrow">View the data&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+      <p><a href="/pages/cost-index">View the data</a></p>
     </div>
     <div class="block">
       <h3 id="partners-heading">Work with us</h3>
       <p>We work closely with a few early teams. Write to <a href="mailto:younus@tolvyn.io?subject=Design%20partner">younus@tolvyn.io</a>.</p>
     </div>
   </div></div>
-</section>
+    </section>
 
-<!-- ── FINAL CTA ───────────────────────────────────────────────────── -->
-<section class="section cta" aria-labelledby="final-cta-heading">
-  <div class="container">
-    <p class="label">Start now</p>
-    <h2 id="final-cta-heading">Start free. 10,000 requests. No credit card.</h2>
-    <p>Point your base URL at TOLVYN, swap in a TOLVYN key. Cryptographic proof from request one.</p>
-    <div class="actions">
-      <a href="https://app.tolvyn.io/signup" class="btn" target="_blank" rel="noopener noreferrer">Create your account&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    </div>
-    <p class="muted">
-      Or book a 15-minute demo&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      <a href="https://cal.com/tolvyn" target="_blank" rel="noopener noreferrer">cal.com/tolvyn</a>
-    </p>
-  </div>
-</section>
-</main>
+    <!-- ── FINAL CTA ───────────────────────────────────────────────────── -->
+    <section class="section cta" aria-labelledby="final-cta-heading">
+      <div class="container">
+        <h2 id="final-cta-heading">Start free. 10,000 requests. No credit card.</h2>
+        <p>Point your base URL at TOLVYN, swap in a TOLVYN key. Cryptographic proof from request one.</p>
+        <div class="actions">
+          <a href="https://app.tolvyn.io/signup" class="btn" target="_blank" rel="noopener noreferrer">Start free</a>
+          <span class="actions__note">Or book a 15-minute demo: <a href="https://cal.com/tolvyn" target="_blank" rel="noopener noreferrer">cal.com/tolvyn</a></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
 <!-- ── FOOTER ──────────────────────────────────────────────────────── -->
 <footer class="footer" role="contentinfo">
