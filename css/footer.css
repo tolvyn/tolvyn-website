@@ -16,3 +16,7 @@
 @media (min-width:900px) {
 .footer__grid {grid-template-columns:repeat(4, minmax(0, 1fr)); column-gap:var(--s-6);}
 }
+.footer__legal {padding-top:var(--s-2); font:400 var(--fs-xs)/1.8 var(--mono); color:var(--text-muted);}
+.footer__legal span {margin-inline:0.35em;}
+.footer__legal a {color:var(--text-secondary); transition:color var(--transition);}
+.footer__legal a:hover {color:var(--text);}

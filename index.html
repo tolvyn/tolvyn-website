@@ -77,7 +77,7 @@
       <p class="hero__sub">
         TOLVYN sits in front of OpenAI, Anthropic, Google and DeepSeek as one control plane for every AI call.
         It caps every team, service, agent and key before the provider is called, attributes every rupee or dollar
-        to who spent it, and keeps a signed record you can verify. Hosted in India. Nothing to run. Prompts never stored.
+        to who spent it, and keeps a signed record you can verify. Runs in India; encrypted backups in Cloudflare R2, Asia-Pacific. Nothing to run. Prompts never stored.
       </p>
       <div class="actions">
         <a href="https://app.tolvyn.io/signup" class="btn" target="_blank" rel="noopener noreferrer">Start free — 10,000 requests</a>
@@ -265,7 +265,7 @@
       <li><strong>A SOC 2 report.</strong> There is none yet. What an auditor gets today is the evidence package and the ledger it verifies.</li>
       <li><strong>Gemini's Files API upload and Gemini's OpenAI-compatible endpoint.</strong> Both are answered with a named 501. Upload files to Google directly and pass the file reference through TOLVYN.</li>
       <li><strong>A fallback in proxy mode.</strong> If TOLVYN is unreachable, a base-URL integration fails. Fail-open lives in the SDKs and needs your own provider key.</li>
-      <li><strong>More than one region.</strong> TOLVYN is hosted in India only.</li>
+      <li><strong>More than one region.</strong> TOLVYN's server and database are in India (Mumbai) only; its encrypted backups are in Cloudflare R2, Asia-Pacific region, and may be held outside India.</li>
     </ul>
   </div>
 </section>
@@ -434,6 +434,7 @@ curl https://proxy.tolvyn.io/v1/proxy/openai/v1/chat/completions \
       </div>
     </div>
     <p class="footer__bottom">© 2026 TOLVYN <span aria-hidden="true">·</span> <a href="/pages/privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="/pages/terms">Terms</a> <span aria-hidden="true">·</span> <a href="mailto:privacy@tolvyn.io">DPA</a> <span aria-hidden="true">·</span> Built&nbsp;in&nbsp;India</p>
+    <p class="footer__legal">Tolvyn Labs Private Limited <span aria-hidden="true">·</span> Registered office: 10/280-114 Ayesha Manzil, Rd No22,SriSai Rajeshwari, Proddatur, Cuddapah, Proddatur, Andhra Pradesh, India, 516360 <span aria-hidden="true">·</span> CIN U62013AP2026PTC129724 <span aria-hidden="true">·</span> Tel. <a href="tel:+918500992035">+91 85009 92035</a> <span aria-hidden="true">·</span> <a href="mailto:compliance@tolvyn.io">compliance@tolvyn.io</a> <span aria-hidden="true">·</span> Queries and grievances: Shaik Mohammed Younus, Director, <a href="mailto:privacy@tolvyn.io">privacy@tolvyn.io</a></p>
   </div>
 </footer>
 
