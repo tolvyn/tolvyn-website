@@ -76,21 +76,21 @@
     <aside class="docs-sidebar" aria-label="On this page">
       <p class="docs-sidebar__title">On this page</p>
       <ul>
-        <li><a href="#ledger">The Tamper-Evident Ledger</a></li>
+        <li><a href="#ledger">The tamper-evident ledger</a></li>
         <li><a href="#attribution">Attribution</a></li>
-        <li><a href="#budgets">Budgets &amp; Enforcement</a></li>
-        <li><a href="#spend-quotas">Spend Quotas</a></li>
+        <li><a href="#budgets">Budgets and enforcement</a></li>
+        <li><a href="#spend-quotas">Spend quotas</a></li>
         <li><a href="#alerts">Alerts</a></li>
         <li><a href="#webhooks">Webhooks</a></li>
         <li><a href="#reconciliation">Reconciliation</a></li>
-        <li><a href="#savings">Savings Analyzer</a></li>
-        <li><a href="#kill-switch">Kill Switch</a></li>
-        <li><a href="#pricing-changes">Pricing Change Governance</a></li>
+        <li><a href="#savings">Savings analyzer</a></li>
+        <li><a href="#kill-switch">Kill switch</a></li>
+        <li><a href="#pricing-changes">Pricing change governance</a></li>
         <li><a href="#cost-index">AI Cost Index</a></li>
-        <li><a href="#sdks">SDKs &amp; Integration</a></li>
+        <li><a href="#sdks">SDKs and integration</a></li>
         <li><a href="#limits">What it doesn&rsquo;t do yet</a></li>
       </ul>
-      <a href="https://app.tolvyn.io/signup" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer">Start free&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a href="https://app.tolvyn.io/signup" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer">Start free</a>
     </aside>
 
     <!-- ── Main ───────────────────────────────────────────────────── -->
@@ -98,8 +98,7 @@
 
       <!-- 1. Ledger -->
       <section id="ledger">
-        <p class="section-label">The moat</p>
-        <h2>The Tamper-Evident Ledger</h2>
+        <h2>The tamper-evident ledger</h2>
         <p>
           Every AI request metered by TOLVYN is recorded in an append-only ledger.
           Each entry is hashed with SHA-256, chained to the previous entry, and signed with HMAC-SHA256.
@@ -167,7 +166,6 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 2. Attribution -->
       <section id="attribution">
-        <p class="section-label">Attribution</p>
         <h2>Six dimensions of cost attribution</h2>
         <p>Every metered request is tagged across six dimensions. Slice cost reports by any combination.</p>
 
@@ -191,8 +189,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 3. Budgets -->
       <section id="budgets">
-        <p class="section-label">Budgets</p>
-        <h2>Budgets &amp; Enforcement</h2>
+        <h2>Budgets and enforcement</h2>
         <p>
           Set spending limits at five scopes — organization, team, service, agent and API key. Choose how
           strictly they're enforced.
@@ -240,8 +237,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 3b. Spend Quotas -->
       <section id="spend-quotas">
-        <p class="section-label">Spend Quotas</p>
-        <h2>Spend quotas &amp; burn-rate forecast</h2>
+        <h2>Spend quotas and burn-rate forecast</h2>
         <p>
           Budgets enforce. Quotas give you foresight. A spend quota tracks spend along one
           dimension and <strong>alerts</strong> as it climbs toward a limit — it
@@ -249,7 +245,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
           the wall, the quota is the early-warning line painted well before it.
         </p>
 
-        <h3>Dimensions &amp; periods</h3>
+        <h3>Dimensions and periods</h3>
         <p>
           Track spend per <strong>model, team, service, end-customer, or organization total</strong>,
           over a <strong>daily, weekly, or monthly</strong> period. Set any number of percentage
@@ -275,13 +271,12 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 4. Alerts -->
       <section id="alerts">
-        <p class="section-label">Alerts</p>
         <h2>Four alert types</h2>
         <ul>
           <li><strong>Budget threshold</strong> — fires at 50% (info), 75% (warning), and 90%/100% (critical) of any budget scope.</li>
           <li><strong>Cost anomaly</strong> — fires when a request costs at least <strong>10&times;</strong> the average of the last 100 requests for that service (e.g. someone shipped a code change that switched gpt-4o-mini&nbsp;<svg class="ico-arrow" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> gpt-4o).</li>
           <li><strong>Model change</strong> — fires when a service's traffic has genuinely moved to a different model, not when a single call differs. It needs at least <strong>10 requests</strong> on the new model, <strong>mostly</strong> that model rather than a mix, <strong>still there 15 minutes later</strong>, and the cost per request at least <strong>2&times; up or 50% down</strong>. The wait is deliberate: a detector that fires on any change is one you learn to filter, and we watched that happen on our own traffic — five alerts in nine seconds — before we narrowed it. <em>So switching model for one call, or for a quick test, will not alert you.</em></li>
-          <li><strong>Pricing change</strong> — fires when a provider you depend on changes a model's price (see <a href="#pricing-changes">Pricing Change Governance</a>).</li>
+          <li><strong>Pricing change</strong> — fires when a provider you depend on changes a model's price (see <a href="#pricing-changes">Pricing change governance</a>).</li>
         </ul>
 
         <h3>Severity</h3>
@@ -297,7 +292,6 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 5. Webhooks -->
       <section id="webhooks">
-        <p class="section-label">Webhooks</p>
         <h2>Webhooks</h2>
         <p>Subscribe to four event types, or use the <code class="mono">alert.all</code> wildcard.</p>
 
@@ -326,8 +320,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 6. Reconciliation -->
       <section id="reconciliation">
-        <p class="section-label">Reconciliation</p>
-        <h2>Invoice Reconciliation</h2>
+        <h2>Invoice reconciliation</h2>
         <p>
           Every month, you receive an invoice from OpenAI, Anthropic, and Google. TOLVYN tells
           you whether what they billed matches what your applications actually requested.
@@ -354,8 +347,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 7. Savings -->
       <section id="savings">
-        <p class="section-label">Savings</p>
-        <h2>Savings Analyzer</h2>
+        <h2>Savings analyzer</h2>
         <p>
           Nightly at <code class="mono">02:00 UTC</code>, TOLVYN runs a savings analysis over the
           previous 30 days of traffic and recommends concrete, dollar-quantified migrations.
@@ -379,8 +371,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 8. Kill Switch -->
       <section id="kill-switch">
-        <p class="section-label">Kill switch</p>
-        <h2>Kill Switch</h2>
+        <h2>Kill switch</h2>
         <p>
           A panic button for AI traffic. The proxy returns HTTP 451 ("Unavailable For Legal Reasons")
           for any request matching a kill-switch rule. Checked <strong>before</strong> budget
@@ -412,8 +403,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 9. Pricing changes -->
       <section id="pricing-changes">
-        <p class="section-label">Pricing changes</p>
-        <h2>Pricing Change Governance</h2>
+        <h2>Pricing change governance</h2>
         <p>
           Provider pricing changes silently. Sometimes a new model is cheaper. Sometimes a model
           gets repriced upward. Sometimes a model is deprecated and routed to a more expensive
@@ -443,7 +433,6 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 10. Cost Index -->
       <section id="cost-index">
-        <p class="section-label">Cost index</p>
         <h2>AI Cost Index</h2>
         <p>
           Opt-in benchmarks aggregated from real production AI traffic across TOLVYN
@@ -479,8 +468,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
 
       <!-- 11. SDKs -->
       <section id="sdks">
-        <p class="section-label">Integration</p>
-        <h2>SDKs &amp; Integration</h2>
+        <h2>SDKs and integration</h2>
 
         <ul>
           <li><strong>Python</strong> — <code class="tag">tolvyn 0.1.14</code> — drop-in replacement for <code class="mono">openai</code>, <code class="mono">anthropic</code>, and Google's GenAI client.</li>
@@ -505,7 +493,7 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
         </p>
 
         <div class="docs-sidebar__cta">
-          <a href="https://app.tolvyn.io/signup" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Start free — 10,000 requests</a>
+          <a href="https://app.tolvyn.io/signup" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">Start free</a>
         </div>
       </section>
 

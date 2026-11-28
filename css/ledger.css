@@ -391,21 +391,22 @@ h2 {font-size:28px;}
 .facts b {font-size:22px;}
 }
 
-/* ── Home, Nov 2026 second pass: the ledger leads the page ────────── */
+/* ── Home, second pass (Nov 2026): the ledger leads the page ─────── */
 .actions__note {font-size:15px; color:var(--ink-2);}
+.hero__grid {grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); gap:56px;}
 .hero__trust {max-width:var(--measure); font:400 14px/1.6 var(--sans);}
-.hero__grid {grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr); gap:64px;}
 .sheet {padding:18px 22px 16px; border:1px solid var(--rule-strong); border-top:3px solid var(--ink); background:#FFFDF9;}
 .sheet figcaption {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 20px; margin-bottom:12px;}
 .sheet__title {font:600 20px/1.3 var(--serif);}
 .sheet__note {font-size:14px; color:var(--ink-2);}
-.sheet .tbl--ledger {font-size:13.5px;}
-.sheet .tbl--ledger th, .sheet .tbl--ledger td {padding-inline:10px;}
+.sheet .tbl--ledger {font-size:12.5px;}
+.sheet .tbl--ledger :is(th, td) {padding-inline:6px; white-space:nowrap;}
+.sheet .tbl--ledger thead th {font-size:13.5px;}
 .sheet .tbl--ledger th:first-child {padding-left:0;}
 .sheet .tbl--ledger td:last-child {padding-right:0;}
 .tbl--ledger tr.refused :is(th, td) {color:var(--red); background:#F7ECE8;}
-.tbl--ledger tr.refused th {box-shadow:inset 3px 0 0 var(--red); padding-left:8px;}
-.tbl--ledger tr.refused td:last-child {padding-right:8px; font-weight:500;}
+.sheet .tbl--ledger tr.refused th {box-shadow:inset 3px 0 0 var(--red); padding-left:10px;}
+.sheet .tbl--ledger tr.refused td:last-child {padding-right:6px; font-weight:500;}
 .tbl--ledger tr.refused span.c-svc {font-weight:400;}
 .sheet__line {display:grid; grid-template-columns:76px minmax(0, 1fr); gap:10px; margin-top:12px; font-size:14px; line-height:1.5;}
 .sheet__line + .sheet__line {margin-top:6px;}
@@ -417,59 +418,33 @@ h2 {font-size:28px;}
 .pair__text h3 {margin-bottom:8px;}
 .entries--more {border-top:0;}
 .more {margin-top:20px; font-weight:500;}
-.connect {display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); gap:40px; align-items:start;}
-.connect__code h3 {margin-bottom:16px;}
+.connect {display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:40px; align-items:start; margin-top:32px;}
 .connect .code-tabs {margin-bottom:0;}
-.connect .install {margin-top:20px;}
+.connect__notes h3 {margin-bottom:12px;}
+.connect__notes .install {margin-top:0;}
 .connect__note {margin-top:12px; font-size:15px; color:var(--ink-2);}
-
 .limits--cols {display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:48px; border-top:1px solid var(--ink); font-size:16px;}
 .limits--cols li {max-width:none; padding-block:14px;}
 .footer__legal {margin-top:8px; font-size:13px; line-height:1.7; color:var(--ink-2);}
 .footer__legal a {color:var(--ink-2); text-decoration:none;}
 .footer__legal a:hover {color:var(--green); text-decoration:underline;}
 .footer__legal span {margin-inline:0.4em;}
-@media (max-width:1px) {
-.connect {grid-template-columns:minmax(0, 1fr);}
+@media (max-width:1099px) {
+.hero__grid {grid-template-columns:minmax(0, 1fr); gap:36px;}
+.sheet {max-width:720px;}
 }
 @media (max-width:899px) {
-.hero__grid {grid-template-columns:minmax(0, 1fr); gap:36px;}
 .pair {grid-template-columns:minmax(0, 1fr); padding-block:24px;}
 .limits--cols {grid-template-columns:minmax(0, 1fr);}
-}
-@media (max-width:599px) {
-.sheet {padding:14px 12px 12px;}
-.sheet .tbl--ledger {font-size:11.5px;}
-.sheet .tbl--ledger th, .sheet .tbl--ledger td {padding-inline:5px;}
-.sheet__line {grid-template-columns:minmax(0, 1fr); gap:0;}
-}
-.sheet .tbl--ledger :is(th, td) {white-space:nowrap;}
-.sheet .tbl--ledger {font-size:13px;}
-.tbl--ledger tr.refused th {padding-left:10px;}
-@media (max-width:599px) {
-.sheet .tbl--ledger {font-size:11.5px;}
-.tbl--ledger tr.refused th {padding-left:7px;}
-}
-.sheet .tbl--ledger {font-size:12.5px;}
-.sheet .tbl--ledger th, .sheet .tbl--ledger td {padding-inline:7px;}
-.sheet .tbl--ledger thead th {font-size:13.5px;}
-.connect {grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); margin-top:32px;}
-.connect__notes h3 {margin-bottom:12px;}
-.connect__notes .install {margin-top:0;}
-.connect .diagram {padding:24px;}
-@media (max-width:899px) {
 .connect {grid-template-columns:minmax(0, 1fr); gap:24px;}
 .connect__notes {order:-1;}
 }
 @media (max-width:599px) {
+.sheet {padding:14px 12px 12px;}
 .sheet .tbl--ledger {font-size:11.5px;}
-.sheet .tbl--ledger th, .sheet .tbl--ledger td {padding-inline:5px;}
+.sheet .tbl--ledger :is(th, td) {padding-inline:5px;}
 .sheet .tbl--ledger thead th {font-size:13px;}
+.sheet .tbl--ledger td:nth-child(3) {white-space:normal; overflow-wrap:anywhere;}
+.sheet .tbl--ledger tr.refused th {padding-left:7px;}
+.sheet__line {grid-template-columns:minmax(0, 1fr); gap:0;}
 }
-.hero__grid {grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); gap:56px;}
-.sheet .tbl--ledger th, .sheet .tbl--ledger td {padding-inline:6px;}
-.tbl--ledger tr.refused td:last-child {padding-right:6px;}
-@media (max-width:899px) {.hero__grid {grid-template-columns:minmax(0, 1fr); gap:36px;}}
-@media (max-width:599px) {.sheet .tbl--ledger th, .sheet .tbl--ledger td {padding-inline:5px;}}
-@media (max-width:1099px) {.hero__grid {grid-template-columns:minmax(0, 1fr); gap:36px;} .sheet {max-width:720px;}}
-@media (max-width:599px) {.sheet .tbl--ledger td:nth-child(3) {white-space:normal; overflow-wrap:anywhere;}}
