@@ -117,7 +117,10 @@
       <li>Payments are taken by <strong>Razorpay</strong>. We keep Razorpay's payment messages as Razorpay sends them.
         They include the payer's <strong>email address and phone number</strong>, and for a card, its <strong>last
         four digits, network, issuer, and expiry month and year</strong>. We do not receive a full card number:
-        Razorpay sends only the masked number. We also keep invoices and payment records. <em>Why:</em> to bill you
+        Razorpay sends only the masked number. <strong>We will reduce this</strong> to each payment's id, amount,
+        currency, status and times, and delete the messages already stored; account deletion will then cover
+        these records too. Until then, they are kept as described here. We also keep invoices and payment
+        records. <em>Why:</em> to bill you
         and to keep the financial records the law asks for.</li>
     </ul>
 
@@ -204,20 +207,21 @@
       <tbody>
         <tr><td>The attribution labels on each call's record (team, service, agent, feature, user, end customer,
           tags)</td><td>Your plan's window: 7 days (Free), 30 (Starter), 90 (Growth), 365 (Scale), or as agreed
-          (Enterprise). Then they are cleared; the call's cost record stays.</td></tr>
-        <tr><td>The cost record of each call (model, tokens, cost, timings, status)</td><td>As long as the account
-          exists.</td></tr>
-        <tr><td>The ledger, including the service and agent names in it</td><td>As long as the account exists: a
-          name cannot be removed from a hash-chained record without breaking it.</td></tr>
-        <tr><td>Per-minute counts of call outcomes, by service and agent</td><td>As long as the account
-          exists.</td></tr>
+          (Enterprise). Then they are cleared; the call's cost record stays. When an account is deleted, they are
+          cleared at once.</td></tr>
+        <tr><td>The cost record of each call (model, tokens, cost, timings, status)</td><td>While the account is open,
+          and after it is deleted, as a financial record.</td></tr>
+        <tr><td>The ledger, including the service and agent names in it</td><td>While the account is open, and after
+          it is deleted: a name cannot be removed from a hash-chained record without breaking it.</td></tr>
+        <tr><td>Per-minute counts of call outcomes, by service and agent</td><td>No fixed period yet; they are not
+          removed when the account is deleted.</td></tr>
         <tr><td>An account whose email address was never verified</td><td>Deleted with everything in it after 7
           days.</td></tr>
         <tr><td>Account and member details</td><td>Until the account or the member is deleted; then the names, email
           addresses and password hashes are replaced.</td></tr>
         <tr><td>The audit trail of a deleted account</td><td>Deleted one year after the account.</td></tr>
         <tr><td>Invoices, payment records and Razorpay's payment messages</td><td>Kept as financial records, including
-          after the account is deleted.</td></tr>
+          after the account is deleted. Razorpay's messages will be reduced as section 1 says.</td></tr>
         <tr><td>Encrypted database backups</td><td>Daily backups 35 days; monthly backups 400 days. Anything deleted
           from the database stays in a backup until that backup expires.</td></tr>
         <tr><td>Server and web server logs</td><td>Kept under the server's standard log rotation; we have not yet set
@@ -247,8 +251,10 @@
         it, and who we have shared it with.</li>
       <li><strong>Correction and erasure (section 12).</strong> To have your personal data corrected, completed or
         updated, and erased when it is no longer needed. When an account is deleted, its names, email addresses and
-        password hashes are replaced at once. We keep what the law requires us to keep: invoices and payment records,
-        and the account's audit trail for one year. A deleted item also stays in our encrypted backups until they
+        password hashes are replaced at once, its provider keys are deleted, and the labels on its call records are
+        cleared. These stay: invoices and payment records, with Razorpay's payment messages (section 1); the cost
+        record of each call; the ledger, with the service and agent names in it; the per-minute outcome counts; and
+        the account's audit trail, for one year. A deleted item also stays in our encrypted backups until they
         expire (section 5). The account owner can delete the account from the dashboard's Account page.</li>
       <li><strong>Grievance redressal (section 13).</strong> A complaint about how we handle your personal data goes to
         our Grievance Officer, below, who addresses it within one month of receiving it.</li>
