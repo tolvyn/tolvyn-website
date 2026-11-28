@@ -76,7 +76,7 @@
       <code class="mono">age</code> before they leave the host and stored in Cloudflare R2 under
       object lock. We make no claim about disk-level encryption.</p>
       <p><strong>In transit:</strong> TLS 1.2 and TLS 1.3 with ECDHE AES-GCM cipher suites only;
-      older protocols are refused. HSTS is enabled site-wide with a one-year max-age, including
+      older protocols are refused. HSTS is enabled site-wide with a two-year max-age, including
       subdomains.</p>
     </section>
 
@@ -153,8 +153,9 @@
         <li><strong>Cloudflare</strong> — DNS, CDN, R2 (encrypted backups, Asia-Pacific region; may be stored outside India), Pages (this website).</li>
         <li><strong>Google Workspace</strong> — email, including product emails (verification, invites, receipts, alerts, digests).</li>
         <li><strong>Razorpay</strong> — payments and subscriptions.</li>
-        <li><strong>Sentry</strong> — error monitoring for the server: exception events tagged with release and environment.</li>
+        <li><strong>Sentry</strong> — error monitoring for the server and the dashboards: exception events tagged with release and environment, and a sample of the dashboards' page-load timings; the dashboards remove the user's email address and IP address from each event before sending it.</li>
         <li><strong>GitBook</strong> — documentation hosting.</li>
+        <li><strong>Umami</strong> — visit counts for this website (no cookies; a browser's Do Not Track is honoured).</li>
       </ul>
       <p>That's the full list. We notify customers by email before adding a
       sub-processor.</p>
@@ -190,7 +191,7 @@
       </p>
       <p>
         <strong>Out of scope:</strong> vulnerabilities in our third-party providers
-        themselves — Cloudflare, Razorpay, GitBook and Sentry — please report those
+        themselves — Cloudflare, Razorpay, GitBook, Sentry and Umami — please report those
         to them directly. <strong>Our own configuration on those platforms is in
         scope</strong>, including the headers tolvyn.io serves and the content we
         publish on docs.tolvyn.io. Also out of scope: denial-of-service and volumetric
