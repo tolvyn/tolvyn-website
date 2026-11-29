@@ -32,10 +32,12 @@
   }
 
   // ── Formatting — mono numerals, FULL precision (never truncate a rate) ──
+  // A missing price is "no price", never $0. The open-source data published a missing price as 0, and TOLVYN's
+  // catalogue holds no rate of exactly 0, so 0 is read as missing too.
   function fmtPrice(v) {
-    if (v === null || v === undefined || v === '') return '—';
+    if (v === null || v === undefined || v === '') return 'no price';
     const n = Number(v);
-    if (!isFinite(n)) return '—';
+    if (!isFinite(n) || n === 0) return 'no price';
     // Preserve every decimal the source provides; pad to a minimum of 2.
     const s = String(n);
     const decimals = s.indexOf('.') !== -1 ? s.split('.')[1].length : 0;
@@ -68,7 +70,7 @@
     { key: 'input',     label: 'Input $/MTok',     num: true },
     { key: 'output',    label: 'Output $/MTok',    num: true },
     { key: 'cached',    label: 'Cached $/MTok',    num: true },
-    { key: 'effective', label: 'Effective date',   num: false }
+    { key: 'effective', label: 'Price recorded',   num: false }
   ];
 
   function sortRows() {
