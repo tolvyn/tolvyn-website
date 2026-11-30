@@ -244,7 +244,7 @@ def check(site):
     bad = {u: n for u, n in h1.items() if n != 1}
     say(not bad, 'one H1 per page' + ('' if not bad else ': %s' % bad))
     cr = credits(site)
-    say(len(cr) == 17, 'researchers credited on /pages/security: %d (want 17)' % len(cr))
+    say(len(cr) == 18, 'researchers credited on /pages/security: %d (want 18)' % len(cr))
     rw, cache, broken = rewrites(site), {}, []
     for r in ps:
         p = parse(site, r)
