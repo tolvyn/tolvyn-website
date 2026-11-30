@@ -512,7 +512,9 @@ $ tolvyn ledger verify --from-seq 4000 --to-seq 4821
           <li><strong>Search and web-search fees.</strong> Google&rsquo;s Search grounding and the web-search tools of Anthropic and OpenAI are charged per search. TOLVYN does not record those charges yet, so a call that searches is recorded below what the provider bills.</li>
           <li><strong>Gemini tool-use tokens.</strong> The tokens Gemini counts for tool use are not recorded yet.</li>
           <li><strong>OpenAI audio tokens at their own rate.</strong> Audio tokens in an OpenAI answer are recorded at the model&rsquo;s text rate.</li>
-          <li><strong>Priority and batch tiers.</strong> A request a provider serves on its priority tier is recorded at the standard rate. A batch job&rsquo;s cost is not recorded; batch submissions are tagged so they can be found.</li>
+          <li><strong>Priority, flex and batch.</strong> A request a provider serves on its priority or flex tier is recorded at the standard rate, so priority is recorded below what the provider bills and flex above it. A batch job&rsquo;s cost is not recorded. OpenAI and Anthropic batch submissions are tagged so they can be found; Gemini&rsquo;s are not, and a Gemini submission is recorded as an ordinary call, estimated from its size at the standard rate. A hard budget counts each call a batch job makes at a high estimate, so it can refuse sooner than it should.</li>
+          <li><strong>Anthropic fast mode.</strong> A request Anthropic serves in fast mode is recorded at the standard rate, below what Anthropic bills for it.</li>
+          <li><strong>OpenAI cache writes.</strong> Where OpenAI charges for writing a prompt to its cache, TOLVYN does not record the write separately, so the call is recorded below what OpenAI bills.</li>
           <li><strong>Gemini context-cache storage.</strong> Google charges by the hour for keeping a context cache. TOLVYN records reads from the cache, not the storage.</li>
         </ul>
       </section>
