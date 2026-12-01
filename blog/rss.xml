@@ -13,7 +13,7 @@
       <link>https://tolvyn.io/blog/ai-agent-runaway-spend</link>
       <guid isPermaLink="true">https://tolvyn.io/blog/ai-agent-runaway-spend</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0530</pubDate>
-      <dc:creator>Younus S. Mohammed</dc:creator>
+      <dc:creator>Mohammed Younus</dc:creator>
       <description>A retry loop or an agent that keeps re-planning can spend real money while nobody is watching. Here are five controls, what each one misses, and where provider spend limits help and where they don't.</description>
     </item>
     <item>
@@ -21,7 +21,7 @@
       <link>https://tolvyn.io/blog/ai-cost-per-customer</link>
       <guid isPermaLink="true">https://tolvyn.io/blog/ai-cost-per-customer</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 +0530</pubDate>
-      <dc:creator>Younus S. Mohammed</dc:creator>
+      <dc:creator>Mohammed Younus</dc:creator>
       <description>Your AI bill is one number. Here are three ways to break it down by customer, what each one misses, and how to check your numbers against the provider's invoice.</description>
     </item>
   </channel>
