@@ -89,7 +89,7 @@
 <!-- ── Hero ─────────────────────────────────────────────────────────── -->
 <section class="ci-hero" aria-labelledby="ci-hero-heading">
   <div class="container">
-    <div class="eyebrow">
+    <div class="eyebrow" id="ci-eyebrow">
       <span class="live-dot" aria-hidden="true"></span>
       Recomputed nightly &middot; published only above the privacy floor
     </div>
@@ -160,10 +160,12 @@
         contributed traffic to that exact bucket — same provider, same model, same period.
         Buckets below three are discarded during collection: they are never stored in a
         publishable form and never reach this page. The rule is applied before aggregation
-        rather than as a filter afterwards, so there is no version of this index in which one
-        customer's costs can be read off it. If your organisation were the only heavy user of a
+        rather than as a filter afterwards. If your organisation were the only heavy user of a
         model, that model would simply not appear here — and that is why the index can
-        legitimately show nothing.
+        legitimately show nothing. Three is a floor, not a guarantee: when exactly three
+        organisations contribute, two of them comparing their own figures with a published one
+        could work out the third's. That is why the index is paused while we change how figures
+        are combined.
       </p>
 
       <ul>

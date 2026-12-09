@@ -83,6 +83,21 @@
       return;
     }
 
+    // Paused: the API publishes nothing and says why. Every section carries its message, and the eyebrow no longer
+    // says the index is recomputed nightly.
+    if (resp && resp.paused === true) {
+      const msg = typeof resp.message === 'string' && resp.message
+        ? resp.message : 'The AI Cost Index is paused. No figure is published.';
+      document.getElementById('ci-generated-at').textContent = msg;
+      const eyebrow = document.getElementById('ci-eyebrow');
+      if (eyebrow) eyebrow.replaceChildren('Paused');
+      const box = function () { return notice('The index is paused', msg); };
+      document.getElementById('ci-headline-grid').replaceChildren(box());
+      document.getElementById('ci-table-wrap').replaceChildren(box());
+      document.getElementById('ci-chart-loading').textContent = msg;
+      return;
+    }
+
     const { generated_at, data, summary } = resp;
 
     // Generated-at banner
