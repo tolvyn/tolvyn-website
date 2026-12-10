@@ -334,6 +334,7 @@ curl https://proxy.tolvyn.io/v1/proxy/openai/v1/chat/completions \
       <li><strong>More than one region.</strong> TOLVYN's server and database are in India (Mumbai) only; its encrypted backups are in Cloudflare R2, Asia-Pacific region, and may be held outside India.</li>
       <li><strong>Search and web-search fees.</strong> Google&rsquo;s Search grounding and the web-search tools of Anthropic and OpenAI are charged per search. TOLVYN does not record those charges yet, so a call that searches is recorded below what the provider bills.</li>
       <li><strong>OpenAI audio tokens at their own rate.</strong> Audio tokens in an OpenAI answer are recorded at the model&rsquo;s text rate.</li>
+      <li><strong>OpenAI transcriptions.</strong> An audio file uploaded for transcription or translation is recorded without a cost, and a budget is charged a high estimate for it, so a hard budget can refuse sooner than it should.</li>
       <li><strong>Batch jobs.</strong> A batch job&rsquo;s cost is not recorded. Each submission is recorded at $0 and tagged so it can be found, and is refused under a hard budget, which could not cap it.</li>
       <li><strong>Gemini context-cache storage.</strong> Google charges by the hour for keeping a context cache. TOLVYN records reads from the cache, not the storage.</li>
     </ul>
