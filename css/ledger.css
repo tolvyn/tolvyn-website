@@ -83,6 +83,10 @@ code {padding:1px 4px; background:var(--paper-2); border:1px solid var(--rule); 
 /* ── Sections ─────────────────────────────────────────────────────── */
 .section {padding-block:72px; border-top:1px solid var(--rule);}
 .section--tight {padding-block:48px;}
+.contact-ways {margin:12px 0 0; padding:0; list-style:none; line-height:2;}
+.contact-addr {font-family:var(--mono, monospace); user-select:all;}
+.copy-btn {min-height:32px; padding:3px 12px; border:1px solid var(--green); border-radius:var(--radius); background:transparent; color:var(--green); font:500 14px/1.2 var(--sans); cursor:pointer;}
+.copy-done {font-size:14px; color:var(--ink-2);}
 .section__head {max-width:var(--measure); margin-bottom:36px;}
 .section__head .label {display:block; margin-bottom:10px;}
 .section__head p:not(.label) {margin-top:14px; color:var(--ink-2);}

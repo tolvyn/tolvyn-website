@@ -45,6 +45,21 @@
   });
 })();
 
+// The Copy button beside an address shown as text (the pricing page's #contact). It is hidden in the HTML, so a
+// page without this script shows no button that does nothing; a refused clipboard says how to copy instead.
+(function initCopy() {
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    const done = btn.parentElement && btn.parentElement.querySelector('.copy-done');
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const say = (t) => { if (done) done.textContent = t; };
+      if (!navigator.clipboard) { say('Select the address to copy it.'); return; }
+      navigator.clipboard.writeText(btn.dataset.copy)
+        .then(() => say('Copied.'), () => say('Select the address to copy it.'));
+    });
+  });
+})();
+
 (function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
