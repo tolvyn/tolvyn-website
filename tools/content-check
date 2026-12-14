@@ -305,10 +305,17 @@ def check(site):
         if len(tel) != 1:
             bad.append('%s: legal block Tel. %s' % (url_of(r), tel or 'missing'))
             continue
-        for h in parse(site, r).hrefs:
+        hrefs = parse(site, r).hrefs
+        # A WhatsApp link in any form (wa.me, whatsapp.com, whatsapp://) must be https://wa.me/<the legal number>.
+        was = [h for h in hrefs if 'wa.me' in h.lower() or 'whatsapp' in h.lower()]
+        foot = re.search(r'<footer\b.*?</footer>', src, re.S)
+        if not foot or len(re.findall(r'href="https://wa\.me/', foot.group(0))) != 1:
+            bad.append('%s: the footer has no WhatsApp link, or more than one' % url_of(r))
+        if url_of(r) == '/pages/pricing' and src.count('<li>Message us on <a href="https://wa.me/') != 1:
+            bad.append('/pages/pricing: "Message us on WhatsApp" not in #contact once')
+        for h in hrefs:
             m = re.match(r'^https://wa\.me/(\d+)(\?.*)?$', h) or re.match(r'^tel:\+(\d+)$', h)
-            if h.startswith(('https://wa.me', 'http://wa.me', 'https://api.whatsapp', 'tel:')) and (
-                    not m or m.group(1) != tel[0]):
+            if (h in was or h.startswith('tel:')) and (not m or m.group(1) != tel[0]):
                 bad.append('%s: %s' % (url_of(r), h))
             if m and h.startswith('https://wa.me') and not re.fullmatch(r'\?text=[^&=]+', m.group(2) or ''):
                 bad.append('%s: %s (only ?text= may follow the number)' % (url_of(r), h))
