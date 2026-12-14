@@ -295,6 +295,26 @@ def check(site):
     say(not hits, 'no retired phrase outside docs/ and tools/' + ('' if not hits else ': ' + '; '.join(hits)))
     idx = open(os.path.join(site, 'index.html'), encoding='utf8').read()
     say('$47' not in idx, '"$47" not in index.html')
+    # TU, 14 Dec: one number. Every WhatsApp and phone link on a page is the legal block's Tel., and a WhatsApp link
+    # carries its message and nothing else (no tracking parameter).
+    num, bad = {}, []
+    for r in ps:
+        src = open(os.path.join(site, r), encoding='utf8').read()
+        legal = re.search(r'<p class="footer__legal">.*?</p>', src, re.S)
+        tel = re.findall(r'href="tel:\+(\d+)"', legal.group(0)) if legal else []
+        if len(tel) != 1:
+            bad.append('%s: legal block Tel. %s' % (url_of(r), tel or 'missing'))
+            continue
+        for h in parse(site, r).hrefs:
+            m = re.match(r'^https://wa\.me/(\d+)(\?.*)?$', h) or re.match(r'^tel:\+(\d+)$', h)
+            if h.startswith(('https://wa.me', 'http://wa.me', 'https://api.whatsapp', 'tel:')) and (
+                    not m or m.group(1) != tel[0]):
+                bad.append('%s: %s' % (url_of(r), h))
+            if m and h.startswith('https://wa.me') and not re.fullmatch(r'\?text=[^&=]+', m.group(2) or ''):
+                bad.append('%s: %s (only ?text= may follow the number)' % (url_of(r), h))
+        num[url_of(r)] = tel[0]
+    say(not bad and len(set(num.values())) == 1,
+        'every WhatsApp and phone link is the legal block\'s number' + ('' if not bad else ': ' + '; '.join(bad)))
     return ok
 
 
